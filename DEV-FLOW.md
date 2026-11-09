@@ -85,7 +85,7 @@
 3. **端口隔离**：本地服务端口用环境变量覆盖（`API_PORT`/`AGENT_PORT`/`WEB_PORT`），会话各自 `.env.local`，杜绝 8080/8001/3001 互抢。
 4. **主工作区只读**：主仓库（migao/）只做 `fetch/rebase/merge` 与 PR 管理，**不在主工作区直接改文件**（防止未提交改动静默携带）。
 5. **分支卫生**：验证完即 PR，CI 绿即合并，分支存活 < 1-2 天；定期 `git branch --merged origin/main` 全删 + 清理 `origin gone` 的本地分支。
-6. **开工前读契约**：`docs/wiki/CONTRACT-LEDGER.md`（状态枚举/字段名/端点签名）；跨模块改动后跑 `./contract-check.sh`。
+6. **开工前读契约**：`https://github.com/zhaokai-mgzn/migao/wiki/CONTRACT-LEDGER`（状态枚举/字段名/端点签名）；跨模块改动后跑 `./contract-check.sh`。
 
 ### 2.4 预设落后地雷：镜像 / 活锚落后 ⇒ 改进到不了加载点（原「worktree 快照」已随迁移消失，issue #6020）
 
@@ -317,7 +317,7 @@ python3.11 -m pytest tests/unit_ci_workflows/test_case_trust_gate.py -q # L0 守
 
 ## 5. 相关文档
 - `migao-dev-flow` 技能（**权威源**，本页只是它的历史节选）— 预设仓 `zhaokai-mgzn/migao-agent-presets` 的 `skills/migao-dev-flow/SKILL.md`（本机经活锚 `~/.dsh/.agent-presets/migao` 读到只读镜像）
-- `docs/wiki/CONTRACT-LEDGER.md` — 并行开发契约清单
+- `https://github.com/zhaokai-mgzn/migao/wiki/CONTRACT-LEDGER` — 并行开发契约清单
 - 全链路复盘 RETROSPECTIVE（**未入库**、仓内无此路径）— 本页与技能的改进来源
 - `verify-all.sh` / `contract-check.sh` / `check-ui-regression.sh` — 三把工具
 

@@ -45,7 +45,7 @@
 | I1-d | 派生文档**自称**是某权威源的副本时，它声明的版本必须等于权威源当前 `version:`；声明的权威源路径必须存在；副本不得有权威源没有的章节 | 见 §4「同步副本」——**兑现或撤回**，二选一 | `sync-copy` |
 | I1-e | 报告的 `(base, cases_fingerprint, policy_version)` 三元组随每次审计落盘（JSON 报告头部） | 运行期护栏把它写进 `run_key`（见 §3.2） | `drift_audit.py` 报告头 |
 
-**受管引用面（`ref-freshness` 的判定范围）**：`docs/wiki/`、`docs/testing/`、`tests/unit_ci_workflows/`、
+**受管引用面（`ref-freshness` 的判定范围）**：`docs/testing/`、`tests/unit_ci_workflows/`、
 `.github/workflows/`、`.agent-presets/`、`scripts/`、`backend/admin-api/src/main/resources/db/migration-archive/`
 （迁移文件最常引用代码位置 —— `#4708` 的缺口正在这里）。点时效快照面（`acceptance/`、`docs/audit-`、
 `docs/design/`）**有意排除**：那里的行号是当时的读数。
@@ -148,7 +148,7 @@ policy_version        # 判据口径版本（口径一改即失效）
 
 ## 4. 同步副本：**兑现**或**撤回**（二选一，不许含糊）
 
-**现状（实测，锚定 `origin/main@d0724892`）**：`docs/wiki/DEV-FLOW.md` 第 3 行**自称**
+**现状（实测，锚定 `origin/main@d0724892`）**：`https://github.com/zhaokai-mgzn/migao/wiki/DEV-FLOW` 第 3 行**自称**
 "DSH 技能 `migao-dev-flow`（**权威源：`.agent-presets/migao/skills/migao-dev-flow/SKILL.md`**）的仓库同步副本"，
 而实测：
 
@@ -172,19 +172,19 @@ policy_version        # 判据口径版本（口径一改即失效）
 1. **兑现（首选）**：把该页**由权威源生成**（脚本渲染，像 `eval_cases/` 那样）——
    于是"重生成后 `diff == 0`"成为**合法**判据。
    最最小实现：`scripts/render_dev_flow.py` 取 `SKILL.md` 去 frontmatter + 加 4 行页头
-   （权威源路径 / `@<sha>` / 生成命令 / "本页由脚本生成，勿手改"），输出到 `docs/wiki/DEV-FLOW.md`；
+   （权威源路径 / `@<sha>` / 生成命令 / "本页由脚本生成，勿手改"），输出到 `https://github.com/zhaokai-mgzn/migao/wiki/DEV-FLOW`；
    在 `drift_audit.py` 的 `sync-copy` 里加"重生成 diff == 0"一格（与 I1-b 同款）。
 2. **撤回**：若坚持人工节选，就**删掉"同步副本"的 claim**，页头改写为
    「**非权威、可能滞后；流程口径以技能为准**（预设仓 `zhaokai-mgzn/migao-agent-presets` 的 `skills/migao-dev-flow/SKILL.md`；业务仓已无该路径 ⇒ 见 `drift_audit.preset_root()` 的读取口径）」，
    并**保留**版本戳检查（声明版本仍须等于权威源，或干脆不写版本）。
 
-**为什么不由本包落地**：`docs/wiki/DEV-FLOW.md` 正文正被别的包改（本包开工时主工作区里它已是
+**为什么不由本包落地**：`https://github.com/zhaokai-mgzn/migao/wiki/DEV-FLOW` 正文正被别的包改（本包开工时主工作区里它已是
 `M` 状态）⇒ 顺手重写会与在飞改动相撞（dev-flow §17.3「多个 worker 改同一个文件」）。
 
 ### 4.1 反面教材：**基于错误的真相模型写出来的护栏 = 空判据**
 
 本契约的**委托 brief 里有一条错判据**（原文）：
-> 「同步副本 diff：`docs/wiki/DEV-FLOW.md` ↔ 预设仓 `skills/**/SKILL.md`（S4 / issue #6020 起权威源在预设仓）」
+> 「同步副本 diff：`https://github.com/zhaokai-mgzn/migao/wiki/DEV-FLOW` ↔ 预设仓 `skills/**/SKILL.md`（S4 / issue #6020 起权威源在预设仓）」
 
 字面实现就是"**两者 diff 必须为 0**"。而实测：971 行 vs 230 行、**diff 949 行** ⇒ 这条护栏
 **永远不可能绿**，只能被塞进基线豁免 ⇒ **一条"永远红或永远被豁免"的空判据**（`migao-acceptance`
@@ -270,7 +270,7 @@ git -C "$R" status --porcelain                                 # 必须为空
 > 还原 ⇒ 均绿。
 > 口径提示：本行的「声明 `namespaces`」= **列表非空**（不是「出现 `namespaces:` 字样」——
 > `*.yml` 里有大量**注释**在解释「为什么**有意不**声明它」，按字面 grep 会多算）。
-| `sync-copy-landing` | I1 | §4 的**兑现/撤回**要改 `docs/wiki/DEV-FLOW.md` 正文，该文件正被别的包改（相撞风险） | 一个后续小单：渲染脚本（兑现）或页头措辞改写（撤回），二者取一 |
+| `sync-copy-landing` | I1 | §4 的**兑现/撤回**要改 `https://github.com/zhaokai-mgzn/migao/wiki/DEV-FLOW` 正文，该文件正被别的包改（相撞风险） | 一个后续小单：渲染脚本（兑现）或页头措辞改写（撤回），二者取一 |
 
 ---
 

@@ -21,7 +21,7 @@
 
 1. 判据强度只许升（门禁只简化实现，不简化断言）；
 2. 「**没跑**」必须长得像「没跑」（三态 `0/1/3`、打印未跑条数、不许静默绿）；
-3. 安全护栏与既有架构契约永不砍（`docs/wiki/Code-Minimalism.md`）；
+3. 安全护栏与既有架构契约永不砍（`https://github.com/zhaokai-mgzn/migao/wiki/Code-Minimalism`）；
 4. **唯一性资源独占**（端口 / 共享云 dev 资源 / 加载点 / 发布腿）；
 5. 结论必须**可复算**（现取读数 + 可复制命令），不许拿挂钟时长当成本判据；
 6. **真值取 `origin/main`**（`git show origin/main:<path>`），不读工作树 —— 2026-10-02 我本人在这里踩过一次（预设搬迁时 rsync 取了主工作区工作树，搬过去的是 1.100.0 而真值是 1.102.0）。
@@ -174,7 +174,7 @@ CI（GitHub）     验证农场：每 PR 并行、按面无变更即跳过、合
 ## 10.1 子包禁全量 **已机制化**（2026-10-03，issue #6084）
 
 §10 里「子包禁全量机制化」那一格的**承接包**，本页只记**结论与读数口径**（机制正文在
-`docs/wiki/Development.md` 的「子包 worktree **不许**直跑全量」节，可执行载体在 `verify-all.sh`）。
+`https://github.com/zhaokai-mgzn/migao/wiki/Development` 的「子包 worktree **不许**直跑全量」节，可执行载体在 `verify-all.sh`）。
 
 **入口判别表（四态，各自「会不会持锁 + 跑整目录」）**：
 

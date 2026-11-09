@@ -144,7 +144,7 @@ aliyun swas-open ListFirewallRules --RegionId <region> --InstanceId <SWAS 实例
 
   ⚠️ 顺序不能反：`deploy.sh` 在 `nginx -s reload` 失败时会回落 `docker compose restart nginx` ——
   配置写坏时那一步会让 **nginx 起不来 ⇒ 全站不可用**。另外本文件是**单文件 bind mount**，
-  改它必须**原地改写**（`mv`/`cp` 会换 inode 导致容器里仍是旧文件，且不报错，见 `docs/wiki/CI-CD.md`）。
+  改它必须**原地改写**（`mv`/`cp` 会换 inode 导致容器里仍是旧文件，且不报错，见 `https://github.com/zhaokai-mgzn/migao/wiki/CI-CD`）。
 - **已知残余（照实登记）**：per-IP 分档对 **CGNAT/运营商大出口** 的 C 端流量偏严
   （`app.migaozn.com/api/` = 10 r/s per IP）。**重启条件**：线上出现合法用户 429（日志按来源 IP 聚类、
   且不是攻击特征）⇒ 抬 burst 或把该档 key 换成会话/租户维度。

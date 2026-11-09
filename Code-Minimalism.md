@@ -33,4 +33,4 @@
 - **只简化代码，不降测试**：QA Growth Gate（case_ids、按变更类型的测试要求、覆盖率）、TDD 红绿循环、E2E「结果可见」断言、写操作 confirm 守卫、契约检查全部照旧。ponytail 原版「非平凡逻辑留一个自检即可」在本项目仅作**最低兜底**，观星台有更高要求时按观星台执行
 - **顺序**：先爬梯定「最小该写什么」→ 再按 TDD 写失败测试 → 最小实现 → 绿
 - **安全护栏永不砍**：信任边界校验、防数据丢失、安全、无障碍、合规（GB/T 47746-2026）与明确要求的东西，不在阶梯上
-- **不得破坏既有结构**：复用/删减不违反 docs/wiki/Architecture.md 与 CONTRACT-LEDGER.md 定义的架构分层与契约；阶梯管实现代码，不管架构决策
+- **不得破坏既有结构**：复用/删减不违反 https://github.com/zhaokai-mgzn/migao/wiki/Architecture 与 CONTRACT-LEDGER.md 定义的架构分层与契约；阶梯管实现代码，不管架构决策
